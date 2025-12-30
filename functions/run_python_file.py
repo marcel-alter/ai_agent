@@ -33,16 +33,24 @@ def run_python_file(working_directory, file_path, args=[]):
     
 #print(run_python_file("../calculator", "main.py", ["5 + 10"]))
 
-schema_get_files_info = types.FunctionDeclaration(
+schema_run_python_file = types.FunctionDeclaration(
     name="run_python_file",
     description="Executes Python files located at file path with optional arguments, constrained to the working directory.",
     parameters=types.Schema(
         type=types.Type.OBJECT,
+        required=["file_path"],
         properties={
             "file_path": types.Schema(
                 type=types.Type.STRING,
                 description="The file path where the file execute is stored or will be created, relative to the working directory.",
+            ), "args": types.Schema(
+                type=types.Type.ARRAY,
+                items=types.Schema(
+                    type=types.Type.STRING,
+                    description="A single argument to pass to the Python file.",
+                ),
+                description="args are additional arguments or flags. args are optional",
             ),
         },
     ),
-)
+)  

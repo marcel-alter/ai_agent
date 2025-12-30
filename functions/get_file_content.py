@@ -24,15 +24,16 @@ def get_file_content(working_directory, file_path):
 #print(get_file_content("calculator", "lorem.txt"))
 
 
-schema_get_files_info = types.FunctionDeclaration(
+schema_get_file_content = types.FunctionDeclaration(
     name="get_file_content",
     description="Reads and returns the content of a file on the specified file_path, constrained to the working directory.",
     parameters=types.Schema(
         type=types.Type.OBJECT,
+        required=["file_path"],
         properties={
             "file_path": types.Schema(
                 type=types.Type.STRING,
-                description="The file path where the file to read is stored, relative to the working directory."
+                description="The file path, where the file to read is stored, relative to the working directory."
             ),
         },
     ),

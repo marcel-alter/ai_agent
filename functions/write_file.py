@@ -30,16 +30,21 @@ def write_file(working_directory, file_path, content):
 #print(write_file("./stuff/another", "more/alt-stuff.txt", "some new stuff in here"))
 
 
-schema_get_files_info = types.FunctionDeclaration(
+schema_write_file = types.FunctionDeclaration(
     name="write_file",
-    description="Lists files in the specified directory along with their sizes, constrained to the working directory.",
+    description="Writes or overwrites content on file located at file path, constrained to the working directory. If directory or file doesn't exist, makes file and directories.",
     parameters=types.Schema(
         type=types.Type.OBJECT,
+        required=["file_path", "content"],
         properties={
-            "directory": types.Schema(
+            "file_path": types.Schema(
                 type=types.Type.STRING,
-                description="The directory to list files from, relative to the working directory. If not provided, lists files in the working directory itself.",
-            ),
-        },
-    ),
-)
+                description="The file path where the file to write is stored or will be created, relative to the working directory.",
+            ), 
+            "content": types.Schema(
+                type=types.Type.STRING,
+                description="A text to be written on the file",
+                ),
+            },
+        ),
+    )
